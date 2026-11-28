@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tecnología Educativa · Infografía interactiva</title>
+<style>
+:root{--ink:#102447;--blue:#087be8;--cyan:#22d8ff;--green:#19a94b;--violet:#7134d5;--orange:#ff7b16;--gold:#ffdc22;--navy:#06132b;--paper:#eaf5ff}
+*{box-sizing:border-box}body{margin:0;background:#06142b;color:#fff;font-family:Inter,Segoe UI,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 5%,#0d5494 0,transparent 34%),radial-gradient(circle at 86% 75%,#142d70 0,transparent 35%),linear-gradient(135deg,#07162e,#041022)}
+.wrap{position:relative;max-width:1500px;margin:auto;padding:18px}
+.poster{border:1px solid #21b9ff;border-radius:24px;background:linear-gradient(160deg,#0b2448,#07172e 60%,#092145);box-shadow:0 0 40px #008dff36;padding:14px;overflow:hidden}
+.hero{min-height:150px;display:grid;grid-template-columns:260px 1fr;align-items:center;gap:18px;position:relative;padding:10px 22px;border-radius:20px;background:linear-gradient(110deg,#073b70,#061c3b 55%,#083a72);border:1px solid #25caff;box-shadow:inset 0 0 25px #00b9ff28}
+.teacher{height:145px;position:relative;overflow:hidden;border-radius:15px;background:radial-gradient(circle at 60% 22%,#49d5ff,#1767c6 35%,#0b2654 75%);display:flex;align-items:center;justify-content:center}
+.teacher svg{width:100%;height:100%;filter:drop-shadow(0 6px 8px #00142c)}
+.hero-copy{text-align:center}.hero h1{font-size:clamp(30px,5vw,68px);letter-spacing:-2px;margin:0;line-height:.98;font-weight:950;text-shadow:0 3px 0 #093b76,0 0 18px #55caff}
+.hero h1 span{color:#ffdf27;text-shadow:0 3px 0 #9a6900,0 0 18px #ffd83b}
+.subtitle{margin:9px 0 0;padding:8px 14px;border-radius:40px;background:#0d4c8a;border:1px solid #60dcff;font-size:clamp(12px,2vw,19px);font-weight:800;letter-spacing:.4px}
+.tagline{display:inline-block;margin-top:9px;background:#ffdf24;color:#172442;border-radius:30px;padding:7px 16px;font-weight:900}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:14px 6px 10px}
+.top-nav button{border:1px solid #4cbcff;background:#092c55;color:white;border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer;transition:.2s}
+.top-nav button:hover,.top-nav button.active{background:#20baff;color:#05203d;box-shadow:0 0 16px #20baff77;transform:translateY(-1px)}
+.layout{display:grid;grid-template-columns:1fr 1.7fr;gap:14px}
+.panel{border-radius:21px;padding:10px;background:#dff1ff;color:#102447;box-shadow:0 5px 0 #001a40,0 0 17px #23bfff55;overflow:hidden;border:3px solid #6ccaff}
+.panel-head{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:11px 14px;margin:-1px -1px 10px;background:linear-gradient(90deg,#087be8,#084da5);color:white;font-size:clamp(16px,2vw,24px);font-weight:950;text-transform:uppercase;text-shadow:0 2px 2px #003465;letter-spacing:.3px}
+.panel-head.green{background:linear-gradient(90deg,#12a746,#08632d)}.panel-head.violet{background:linear-gradient(90deg,#7435d6,#461a98)}.panel-head.teal{background:linear-gradient(90deg,#00a9b7,#086575)}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.definition{border-radius:16px;background:#f6fbff;border:2px solid #8acbff;padding:12px}
+.definition h3{margin:0 0 8px;text-align:center;color:#0866bc;font-size:16px}.definition.modern h3{color:#7135c8}
+.definition ul{padding-left:18px;margin:0;font-size:13px;line-height:1.45;font-weight:700}.definition li{margin:6px 0}
+.ribbon{margin-top:10px;text-align:center;background:#ffdf28;color:#192642;border-radius:40px;padding:8px;font-weight:950}
+.timeline{display:grid;grid-template-columns:repeat(7,minmax(100px,1fr));gap:8px;overflow:auto;padding-bottom:4px}
+.era{min-width:100px;border-radius:15px;border:2px solid #8dbaff;background:linear-gradient(#fff,#e7f3ff);text-align:center;padding:9px 8px;position:relative;cursor:pointer;transition:.2s}
+.era:hover,.era.selected{transform:translateY(-3px);box-shadow:0 6px 15px #237dca45;border-color:#12b9ff}
+.era:nth-child(2){border-color:#68d786}.era:nth-child(3){border-color:#ad8cff}.era:nth-child(4){border-color:#55d6d8}.era:nth-child(5){border-color:#ffb467}.era:nth-child(6){border-color:#c69cff}.era:nth-child(7){border-color:#7bd889}
+.era .icon{font-size:26px;display:block}.era strong{display:block;font-size:12px;color:#123b70;margin:5px 0}.era small{display:block;font-size:11px;color:#254266;line-height:1.3}
+.era-detail{margin-top:9px;border-radius:13px;background:#eaf7ff;padding:10px 13px;min-height:50px;border:1px solid #87caff;font-size:13px;font-weight:700}
+.web-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.web-card{border-radius:16px;padding:11px;border:2px solid #76c5ff;background:#f6fbff;color:#122749;cursor:pointer;transition:.2s;min-height:190px}
+.web-card:nth-child(2){border-color:#65d886}.web-card:nth-child(3){border-color:#b38cff}
+.web-card:hover,.web-card.selected{transform:translateY(-3px);box-shadow:0 5px 15px #2364a44c}
+.web-title{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:950;color:#0763bd;font-size:18px}.web-card:nth-child(2) .web-title{color:#128237}.web-card:nth-child(3) .web-title{color:#7133c7}
+.web-card .verb{font-size:11px;font-weight:900;background:#d7eaff;padding:5px 8px;border-radius:20px}
+.web-card ul{padding-left:17px;margin:10px 0;font-size:12px;line-height:1.45;font-weight:700}.web-card li{margin:4px 0}
+.web-detail{margin-top:9px;padding:12px;border-radius:14px;background:#eef7ff;border:1px solid #8bcaff;color:#173453;font-size:13px;line-height:1.5}
+.didactic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.didactic{border-radius:16px;padding:11px;background:#fff;border:2px solid #a5d4ff;color:#132744;text-align:center}
+.didactic:nth-child(2){border-color:#75db8b}.didactic:nth-child(3){border-color:#bb9aff}
+.didactic h3{margin:0 0 8px;color:#0872cf;font-size:15px}.didactic:nth-child(2) h3{color:#14853a}.didactic:nth-child(3) h3{color:#7135cb}
+.didactic .emoji{font-size:32px}.didactic ul{text-align:left;padding-left:18px;font-size:12px;font-weight:700;line-height:1.45}.didactic li{margin:5px 0}
+.didactic button{border:0;border-radius:20px;padding:7px 10px;color:white;font-weight:800;background:#087be8;cursor:pointer}.didactic:nth-child(2) button{background:#19a94b}.didactic:nth-child(3) button{background:#7135d5}
+.more{display:none;text-align:left;background:#eef6ff;border-radius:10px;padding:10px;margin-top:8px;font-size:12px;line-height:1.5}.more.show{display:block}
+.bottom{display:grid;grid-template-columns:1.5fr 1fr .85fr;gap:12px;margin-top:14px}
+.reflection{border:2px solid #22caff;border-radius:18px;background:linear-gradient(120deg,#0b4c88,#061c3d);padding:18px;text-align:center;display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(15px,2vw,22px);font-weight:900;font-style:italic}
+.reflection em{color:#ffdf29}.reflection .bulb{font-size:40px}
+.critique{border:2px solid #ffdb27;border-radius:18px;background:linear-gradient(120deg,#114a74,#06203d);padding:15px;text-align:center;display:flex;flex-direction:column;justify-content:center;font-weight:900;color:#ffe75b}
+.references{border:2px solid #37c4ff;border-radius:18px;background:#092b50;padding:14px;font-size:11px;line-height:1.5}.references h3{margin:0 0 7px;font-size:16px}
+.quiz{margin-top:14px;border:2px solid #66d5ff;border-radius:18px;padding:17px;background:linear-gradient(130deg,#102f57,#081b35)}
+.quiz h2{margin:0 0 8px;color:#ffe336}.quiz .answers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.answers button{border:1px solid #4fbaff;background:#123b65;color:white;border-radius:13px;padding:12px;cursor:pointer;font-weight:800}.answers button:hover{background:#1d6198}.feedback{min-height:24px;margin:10px 0;font-weight:900;color:#80ffc3}
+footer{text-align:center;color:#a7d8ff;padding:12px;font-size:12px}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(4,minmax(120px,1fr))}.bottom{grid-template-columns:1fr 1fr}.references{grid-column:span 2}}
+@media(max-width:700px){.wrap{padding:8px}.poster{padding:8px}.hero{grid-template-columns:1fr;padding:12px}.teacher{height:125px}.hero h1{font-size:36px}.defs,.web-grid,.didactic-grid{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,minmax(120px,1fr))}.bottom{grid-template-columns:1fr}.references{grid-column:auto}.quiz .answers{grid-template-columns:1fr}.panel-head{font-size:17px}}
+</style>
+</head>
+<body><div class="wrap"><main class="poster">
+<header class="hero">
+<div class="teacher" aria-label="Docente ilustrada en un entorno digital">
+<svg viewBox="0 0 260 170" role="img" aria-label="Ilustración estilizada de docente"><defs><linearGradient id="coat" x1="0" x2="1"><stop stop-color="#b6d9ff"/><stop offset="1" stop-color="#448be7"/></linearGradient></defs>
+<circle cx="212" cy="28" r="18" fill="#20d5ff" opacity=".4"/><path d="M180 20h70M215 0v55" stroke="#40e4ff" opacity=".5"/>
+<path d="M61 169Q65 111 98 103L140 103Q171 113 179 169" fill="url(#coat)" stroke="#e2f5ff" stroke-width="3"/>
+<path d="M94 43Q89 8 130 8Q168 14 165 60L157 84Q148 107 121 104Q95 92 92 65Z" fill="#5a3022"/>
+<ellipse cx="128" cy="59" rx="34" ry="42" fill="#e8b58c"/><path d="M92 52Q88 10 130 10Q164 13 168 47Q153 35 143 24Q129 41 99 48Z" fill="#4a2a20"/>
+<path d="M101 55h22M135 55h22" stroke="#183e73" stroke-width="5" stroke-linecap="round"/><circle cx="113" cy="56" r="8" fill="none" stroke="#183e73" stroke-width="3"/><circle cx="145" cy="56" r="8" fill="none" stroke="#183e73" stroke-width="3"/><path d="M121 56h14" stroke="#183e73" stroke-width="3"/>
+<path d="M119 79Q133 88 146 78" fill="none" stroke="#a44d43" stroke-width="3" stroke-linecap="round"/>
+<path d="M84 115L61 148M167 115L198 87" stroke="#e8b58c" stroke-width="14" stroke-linecap="round"/><path d="M190 82l14-8 8 12-15 12" fill="#e8b58c"/>
+<rect x="172" y="103" width="66" height="45" rx="6" fill="#172d51" stroke="#46ddff" stroke-width="3"/><rect x="179" y="109" width="52" height="32" rx="3" fill="#28bfff"/><path d="M184 134l10-11 8 6 12-14" fill="none" stroke="#fff" stroke-width="2"/>
+</svg></div>
+<div class="hero-copy"><h1>TECNOLOGÍA <span>EDUCATIVA</span></h1><div class="subtitle">EVOLUCIÓN, TRANSFORMACIÓN Y NUEVOS ENFOQUES PEDAGÓGICOS</div><div class="tagline">De los medios impresos a la Web 3.0 y las tecnologías inteligentes</div></div>
+</header>
+<nav class="top-nav" aria-label="Explora la infografía"><button class="active" data-target="eje1">Eje 1 · Definiciones</button><button data-target="eje2">Eje 2 · Evolución</button><button data-target="eje3">Eje 3 · La Web</button><button data-target="eje4">Eje 4 · Didáctica</button><button data-target="quiz">Mini reto</button></nav>
+<section class="layout">
+<section class="panel" id="eje1"><div class="panel-head">Eje 1 · Definiciones</div><div class="defs">
+<div class="definition"><h3>Visión clásica</h3><ul><li>Instrumento o recurso técnico.</li><li>Libros, radio, TV y materiales impresos.</li><li>Transmisión de conocimientos.</li><li>Docente como transmisor.</li></ul></div>
+<div class="definition modern"><h3>Visión contemporánea</h3><ul><li>Campo interdisciplinario.</li><li>Integración de pedagogía y tecnología.</li><li>Construcción activa del conocimiento.</li><li>Docente como mediador y estudiante activo.</li></ul></div></div><div class="ribbon">De lo instrumental a lo crítico y contextual</div></section>
+<section class="panel" id="eje2"><div class="panel-head green">Eje 2 · Evolución histórica</div><div class="timeline" id="timeline">
+<div class="era selected" data-era="0"><span class="icon">📚</span><strong>Medios impresos</strong><small>Libros, textos y cuadernos</small></div><div class="era" data-era="1"><span class="icon">📻</span><strong>Medios audiovisuales</strong><small>Radio, TV y cine</small></div><div class="era" data-era="2"><span class="icon">🖥️</span><strong>Era informática</strong><small>Computadoras y multimedia</small></div><div class="era" data-era="3"><span class="icon">🌐</span><strong>Internet y educación virtual</strong><small>Aulas y recursos en línea</small></div><div class="era" data-era="4"><span class="icon">💬</span><strong>Web 2.0</strong><small>Redes y colaboración</small></div><div class="era" data-era="5"><span class="icon">☁️</span><strong>Web 3.0</strong><small>Datos y semántica</small></div><div class="era" data-era="6"><span class="icon">🤖</span><strong>Tecnologías actuales</strong><small>IA, realidad virtual y aumentada</small></div></div><div class="era-detail" id="era-detail">📚 <b>Medios impresos:</b> libros, textos, cuadernos y manuales. Fueron el soporte central para organizar y distribuir contenidos de aprendizaje.</div></section>
+<section class="panel" id="eje3"><div class="panel-head violet">Eje 3 · Progresión y rasgos de la Web</div><div class="web-grid">
+<div class="web-card selected" data-web="0"><div class="web-title">WEB 1.0 <span class="verb">INFORMAR</span></div><ul><li>Páginas estáticas</li><li>Comunicación unidireccional</li><li>Consulta de documentos</li><li>Acceso a información</li></ul></div><div class="web-card" data-web="1"><div class="web-title">WEB 2.0 <span class="verb">INTERACTUAR</span></div><ul><li>Contenidos dinámicos</li><li>Participación activa</li><li>Blogs y foros</li><li>Aprendizaje colaborativo</li></ul></div><div class="web-card" data-web="2"><div class="web-title">WEB 3.0 <span class="verb">CONECTAR</span></div><ul><li>Datos semánticos</li><li>Servicios inteligentes</li><li>Personalización</li><li>Experiencias adaptativas</li></ul></div></div><div class="web-detail" id="web-detail"><b>Web 1.0 ·</b> La web como biblioteca de consulta: el usuario accede a información publicada. <b>Ventaja:</b> acceso a contenidos. <b>Desafío:</b> poca interacción.</div><div class="ribbon" style="background:#c8a4ff">WEB 1.0 → WEB 2.0 → WEB 3.0 · Las etapas pueden coexistir</div></section>
+<section class="panel" id="eje4"><div class="panel-head teal">Eje 4 · Implicaciones didácticas</div><div class="didactic-grid">
+<div class="didactic"><h3>Inteligencia Artificial</h3><div class="emoji">🤖</div><ul><li>Asistentes virtuales</li><li>Creación de materiales</li><li>Retroalimentación</li><li>Aprendizaje adaptativo</li></ul><button data-more="more1">Explorar</button><div class="more" id="more1">Puede apoyar la personalización y la producción de recursos. Requiere supervisión, revisión de resultados, protección de datos y atención a sesgos.</div></div>
+<div class="didactic"><h3>Aprendizaje inclusivo</h3><div class="emoji">👩‍👩‍👧‍👦</div><ul><li>Recursos accesibles</li><li>Subtítulos y lectores</li><li>Adaptación de contenidos</li><li>DUA y participación</li></ul><button data-more="more2">Explorar</button><div class="more" id="more2">El Diseño Universal para el Aprendizaje promueve múltiples medios de compromiso, representación y acción o expresión para reducir barreras.</div></div>
+<div class="didactic"><h3>Ética digital</h3><div class="emoji">🛡️</div><ul><li>Uso responsable</li><li>Protección de datos</li><li>Pensamiento crítico</li><li>Bienestar digital</li></ul><button data-more="more3">Explorar</button><div class="more" id="more3">El uso educativo implica privacidad, transparencia, evaluación crítica de información, equidad, seguridad y responsabilidad humana.</div></div></div></section>
+</section>
+<section class="bottom"><div class="reflection"><div><em>“La tecnología no es un fin en sí misma;</em><br>su valor depende de su propósito pedagógico.”</div><span class="bulb">💡</span></div><div class="critique">✨ Innovar, incluir, pensar críticamente y actuar con ética.</div><aside class="references"><h3>📖 Referencias orientativas</h3>Castañeda et al. (2020) · Villamar et al. (2021) · Pérez Pinzón (2022) · Miao & Holmes (2023) · UNESCO (2023).<br><small>Revisar y completar los datos bibliográficos de acuerdo con la edición o documento utilizado en la actividad.</small></aside></section>
+<section class="quiz" id="quiz"><h2>🎯 Mini reto · ¿Qué guía la integración de tecnología?</h2><p>Selecciona la respuesta más adecuada:</p><div class="answers"><button data-answer="wrong">A. Elegir la herramienta más novedosa disponible.</button><button data-answer="correct">B. Partir del propósito pedagógico, las necesidades y el contexto.</button><button data-answer="wrong">C. Reemplazar la interacción y mediación docente.</button></div><div class="feedback" id="feedback" aria-live="polite"></div><button id="retry" style="border:0;border-radius:25px;padding:9px 14px;background:#ffdf27;color:#182542;font-weight:900;cursor:pointer">↻ Reiniciar reto</button></section>
+<footer>Explora los botones, selecciona las etapas, abre las tarjetas y responde al mini reto · Recurso interactivo</footer>
+</main></div>
+<script>
+const eraText=[
+"📚 <b>Medios impresos:</b> libros, textos, cuadernos y manuales. Fueron el soporte central para organizar y distribuir contenidos de aprendizaje.",
+"📻 <b>Medios audiovisuales:</b> radio, televisión y cine incorporaron sonido e imagen como recursos para comunicar, ilustrar y apoyar la enseñanza.",
+"🖥️ <b>Era informática:</b> computadoras personales, software educativo y multimedia abrieron posibilidades de práctica, simulación y trabajo digital.",
+"🌐 <b>Internet y educación virtual:</b> aulas virtuales, plataformas, recursos en línea y comunicación a distancia ampliaron acceso y flexibilidad.",
+"💬 <b>Web 2.0:</b> redes sociales, blogs, wikis y herramientas colaborativas facilitan participación, creación y circulación de contenidos.",
+"☁️ <b>Web 3.0:</b> se vincula con datos conectados, semántica y servicios inteligentes; sus usos y definiciones siguen en evolución.",
+"🤖 <b>Tecnologías contemporáneas:</b> IA, realidad virtual y aumentada, analítica y sistemas adaptativos. Se integran con objetivos pedagógicos y mirada crítica."
+];
+document.querySelectorAll('.era').forEach(el=>el.addEventListener('click',()=>{document.querySelectorAll('.era').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');document.getElementById('era-detail').innerHTML=eraText[+el.dataset.era]}));
+const webText=[
+"<b>Web 1.0 ·</b> La web como biblioteca de consulta: el usuario accede a información publicada. <b>Ventaja:</b> acceso a contenidos. <b>Desafío:</b> poca interacción.",
+"<b>Web 2.0 ·</b> La web como espacio de participación: usuarios crean, comentan y colaboran. <b>Ventaja:</b> aprendizaje compartido. <b>Desafío:</b> calidad, ruido y desinformación.",
+"<b>Web 3.0 ·</b> Concepto amplio asociado a datos conectados, semántica y servicios inteligentes. <b>Potencial:</b> experiencias personalizadas. <b>Desafío:</b> privacidad, transparencia y equidad."
+];
+document.querySelectorAll('.web-card').forEach(el=>el.addEventListener('click',()=>{document.querySelectorAll('.web-card').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');document.getElementById('web-detail').innerHTML=webText[+el.dataset.web]}));
+document.querySelectorAll('[data-more]').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById(btn.dataset.more).classList.toggle('show');btn.textContent=document.getElementById(btn.dataset.more).classList.contains('show')?'Cerrar':'Explorar'}));
+document.querySelectorAll('.top-nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.top-nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth',block:'center'})}));
+document.querySelectorAll('[data-answer]').forEach(btn=>btn.addEventListener('click',()=>{const f=document.getElementById('feedback');if(btn.dataset.answer==='correct'){f.textContent='¡Correcto! La tecnología cobra sentido cuando responde al propósito pedagógico y al contexto.';f.style.color='#7bffc1'}else{f.textContent='Pista: no se trata de la herramienta en sí, sino de cómo contribuye al aprendizaje.';f.style.color='#ffdf72'}}));
+document.getElementById('retry').addEventListener('click',()=>document.getElementById('feedback').textContent='');
+</script></body></html>
